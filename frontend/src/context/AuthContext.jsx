@@ -1,9 +1,12 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import {ToastContext} from "./ToastContext";
 
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+
+  const {setMsg} = useContext(ToastContext);
   const API_URL = import.meta.env.VITE_API_URL;
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -29,6 +32,9 @@ export const AuthProvider = ({ children }) => {
 
       if (json.success) {
         localStorage.setItem("token", json.authToken);
+      }else{
+        setMsg(json.message);
+        setTimeout(() => setMsg(null), 2000);
       }
 
       return json;
@@ -56,6 +62,9 @@ export const AuthProvider = ({ children }) => {
 
       if (json.success) {
         localStorage.setItem("token", json.authToken);
+      }else{
+        setMsg(json.message);
+        setTimeout(() => setMsg(null), 2000);
       }
 
       return json;
