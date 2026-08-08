@@ -36,11 +36,11 @@ export default function RegisterPanel() {
         Create account
       </button>
 
-      <div className="flex items-center gap-3 mb-4">
+      {/* <div className="flex items-center gap-3 mb-4">
         <div className="flex-1 h-px bg-gray-100" />
         <span className="text-xs text-gray-300">Or sign up with</span>
         <div className="flex-1 h-px bg-gray-100" />
-      </div>
+      </div> */}
 
       {/* <button className="w-full h-11 border border-gray-100 rounded-full flex items-center justify-center gap-2.5 text-sm text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer">
         <ion-icon name="logo-google" style={{ fontSize: 18, color: "#4285F4" }} />
