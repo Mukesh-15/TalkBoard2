@@ -88,6 +88,9 @@ export const AuthProvider = ({ children }) => {
       if (json.success) {
         localStorage.removeItem("token");
         navigate("/auth");
+      }else{
+        setMsg(json.message);
+        setTimeout(() => setMsg(null), 2000);
       }
 
       return json;

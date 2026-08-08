@@ -48,7 +48,7 @@ export default function TalkBoardAuth() {
             {/* Brand */}
             <div className="flex items-center gap-3 mb-1">
               <div className="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center">
-                <ion-icon name="bar-chart-outline" style={{ fontSize: 22, color: "#fff" }} />
+                <ion-icon name="clipboard-outline" style={{ fontSize: 22, color: "#fff" }} />
               </div>
               <span className="text-white text-xl font-bold">TalkBoard</span>
             </div>
