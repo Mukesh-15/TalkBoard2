@@ -1,23 +1,27 @@
-import { useState, useEffect, useContext} from "react";
+import { useState, useContext} from "react";
 import {AuthContext} from '../context/AuthContext';
 import IconField from './IconField';
 import { useNavigate } from "react-router-dom";
+import { useLoader } from "../context/LoaderContext";
 
 export default function LoginPanel() {
 
   const {login} = useContext(AuthContext);
+  const { withLoader, isActionLoading } = useLoader();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const loading = isActionLoading("login");
 
   const handleLogin = async () => {
-    const response = await login(username, password);
-
-    if(response.success){
-      navigate("/");
-    }else{
-      console.log(response);
-    }
+    await withLoader("login", async () => {
+      const response = await login(username, password);
+      if(response.success){
+        navigate("/");
+      }else{
+        console.log(response);
+      }
+    });
   }
 
   return (
@@ -28,9 +32,25 @@ export default function LoginPanel() {
       <IconField type="text"    ionicon="person-outline"        placeholder="Username"    id="l-email"  value={username} setValue={setUsername}/>
       <IconField type="password" ionicon="lock-closed-outline" placeholder="Password" id="l-pw" value={password} setValue={setPassword} />
 
+      <div className="flex justify-between items-center mb-5">
+        <label className="flex items-center gap-2 text-xs text-gray-500 cursor-pointer">
+          <input type="checkbox" className="accent-orange-500 w-3.5 h-3.5" />
+          Remember me
+        </label>
+        <a href="#" className="text-xs text-gray-400 hover:text-orange-500 transition-colors">Forgot password?</a>
+      </div>
 
-      <button className="w-full h-12 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full text-sm transition-colors mb-4 cursor-pointer" onClick={handleLogin}>
-        Sign in
+      <button
+        className="w-full h-12 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full text-sm transition-colors mb-4 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+        onClick={handleLogin}
+        disabled={loading}
+      >
+        {loading ? (
+          <>
+            <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+            Signing in…
+          </>
+        ) : "Sign in"}
       </button>
 
       {/* <div className="flex items-center gap-3 mb-4">

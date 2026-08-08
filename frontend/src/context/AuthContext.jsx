@@ -1,15 +1,16 @@
 import { createContext, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import {ToastContext} from "./ToastContext";
+import { ToastContext } from "./ToastContext";
+import { useLoader } from "./LoaderContext";
 
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
 
-  const {setMsg} = useContext(ToastContext);
+  const { setMsg } = useContext(ToastContext);
+  const { showLoader, hideLoader } = useLoader();
   const API_URL = import.meta.env.VITE_API_URL;
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   const signup = async (username, email, password, confirmPassword) => {
@@ -32,7 +33,7 @@ export const AuthProvider = ({ children }) => {
 
       if (json.success) {
         localStorage.setItem("token", json.authToken);
-      }else{
+      } else {
         setMsg(json.message);
         setTimeout(() => setMsg(null), 2000);
       }
@@ -62,7 +63,7 @@ export const AuthProvider = ({ children }) => {
 
       if (json.success) {
         localStorage.setItem("token", json.authToken);
-      }else{
+      } else {
         setMsg(json.message);
         setTimeout(() => setMsg(null), 2000);
       }
@@ -88,7 +89,7 @@ export const AuthProvider = ({ children }) => {
       if (json.success) {
         localStorage.removeItem("token");
         navigate("/auth");
-      }else{
+      } else {
         setMsg(json.message);
         setTimeout(() => setMsg(null), 2000);
       }
@@ -101,25 +102,21 @@ export const AuthProvider = ({ children }) => {
 
   const fetchUser = async () => {
     try {
-      const token =
-        localStorage.getItem("token");
+      showLoader();
+      const token = localStorage.getItem("token");
 
       if (!token) {
         navigate("/auth");
         return;
       }
 
-      const response = await fetch(
-        `${API_URL}/auth/me`,
-        {
-          headers: {
-            authToken: token,
-          },
-        }
-      );
+      const response = await fetch(`${API_URL}/auth/me`, {
+        headers: {
+          authToken: token,
+        },
+      });
 
-      const json =
-        await response.json();
+      const json = await response.json();
 
       if (json.success) {
         setUser(json.user);
@@ -131,7 +128,7 @@ export const AuthProvider = ({ children }) => {
       console.log(error);
       navigate("/auth");
     } finally {
-      setLoading(false);
+      hideLoader();
     }
   };
 

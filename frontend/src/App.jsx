@@ -1,12 +1,13 @@
-import { useState, useContext } from "react";
+import { useContext, useEffect } from "react";
 import TalkBoardAuth from "./components/TalkBoardAuth";
 import Home from "./components/Home";
+import Toast from "./components/Toast.jsx";
+import Loader from "./components/Loader.jsx";
 import { AuthContext } from "./context/AuthContext.jsx";
 import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
 import RoomPage from "./components/RoomPage.jsx";
-import { useEffect } from "react";
 
 function App() {
   const { fetchUser } = useContext(AuthContext);
@@ -16,13 +17,18 @@ function App() {
   }, []);
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
+    <>
+      <Routes>
+        <Route path="/" element={<Home />} />
 
-      <Route path="/auth" element={<TalkBoardAuth />} />
+        <Route path="/auth" element={<TalkBoardAuth />} />
 
-      <Route path="/room/:roomId" element={<RoomPage />} />
-    </Routes>
+        <Route path="/room/:roomId" element={<RoomPage />} />
+      </Routes>
+
+      <Toast/>
+      <Loader />
+    </>
   );
 }
 

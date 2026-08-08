@@ -150,9 +150,11 @@ function CreateCard({ onToast }) {
 export default function Home() {
   const [toast, setToast] = useState("");
   const navigate = useNavigate();
-  const { user, logout } = useContext(AuthContext);
+  const { user, logout, fetchUser } = useContext(AuthContext);
 
-  console.log(user);
+  useEffect(() => {
+    fetchUser();
+  }, []);
 
   const showToast = (msg) => {
     setToast(msg);
