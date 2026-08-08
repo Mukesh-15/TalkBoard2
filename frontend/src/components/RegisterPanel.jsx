@@ -42,10 +42,10 @@ export default function RegisterPanel() {
         <div className="flex-1 h-px bg-gray-100" />
       </div>
 
-      <button className="w-full h-11 border border-gray-100 rounded-full flex items-center justify-center gap-2.5 text-sm text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer">
+      {/* <button className="w-full h-11 border border-gray-100 rounded-full flex items-center justify-center gap-2.5 text-sm text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer">
         <ion-icon name="logo-google" style={{ fontSize: 18, color: "#4285F4" }} />
         Continue with Google
-      </button>
+      </button> */}
     </div>
   );
 }
