@@ -28,13 +28,6 @@ export default function LoginPanel() {
       <IconField type="text"    ionicon="person-outline"        placeholder="Username"    id="l-email"  value={username} setValue={setUsername}/>
       <IconField type="password" ionicon="lock-closed-outline" placeholder="Password" id="l-pw" value={password} setValue={setPassword} />
 
-      <div className="flex justify-between items-center mb-5">
-        <label className="flex items-center gap-2 text-xs text-gray-500 cursor-pointer">
-          <input type="checkbox" className="accent-orange-500 w-3.5 h-3.5" />
-          Remember me
-        </label>
-        <a href="#" className="text-xs text-gray-400 hover:text-orange-500 transition-colors">Forgot password?</a>
-      </div>
 
       <button className="w-full h-12 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full text-sm transition-colors mb-4 cursor-pointer" onClick={handleLogin}>
         Sign in
